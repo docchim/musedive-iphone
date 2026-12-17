@@ -11,6 +11,11 @@ jobs:
       - name: Select Xcode 27.2
         run: sudo xcode-select -s /Applications/Xcode_27.2.app
 
+      - name: Patch - share screen first (test build)
+        run: |
+          sed -i '' 's/func prepareAndWait(shareFirst: Bool = false)/func prepareAndWait(shareFirst: Bool = true)/' Sources/App/PilotSession.swift
+          grep -n "func prepareAndWait" Sources/App/PilotSession.swift
+
       - name: Fetch vendored MusePixel source
         run: bash Scripts/fetch-muse-pixel.sh
 
